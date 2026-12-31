@@ -45,7 +45,7 @@
     DATA.characters.forEach(function (c) {
       heroes[c.id] = { level: c.level, act: c.act, notes: "" };
     });
-    return { version: 1, activeId: "satander", heroes: heroes };
+    return { version: 2, activeId: "satander", heroes: heroes };
   }
 
   function loadState() {
@@ -67,6 +67,17 @@
       });
     }
     if (typeof raw.activeId === "string" && out.heroes[raw.activeId]) out.activeId = raw.activeId;
+    if ((Number(raw.version) || 1) < 2) {
+      if (Number(raw.heroes && raw.heroes.satander && raw.heroes.satander.level) === 35) {
+        out.heroes.satander.level = 38;
+      }
+      out.version = 2;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(out));
+      } catch (e) {
+        /* сохранение недоступно — работаем дальше в памяти */
+      }
+    }
     return out;
   }
 

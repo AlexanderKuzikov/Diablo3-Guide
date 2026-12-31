@@ -9,7 +9,7 @@ window.GUIDE_DATA = {
   },
 
   characters: [
-    { id: "satander", name: "Satander", classLabel: "Крестоносец", classId: "crusader", level: 35, act: 2 },
+    { id: "satander", name: "Satander", classLabel: "Крестоносец", classId: "crusader", level: 38, act: 2 },
     { id: "mirage", name: "Mirage", classLabel: "Охотник", classId: "demon-hunter", level: 48, act: 3 },
     { id: "mudra", name: "Mudra", classLabel: "Монах", classId: "monk", level: 47, act: 3 },
     { id: "bella", name: "Bella", classLabel: "Колдунья", classId: "witch-doctor", level: 43, act: 3 },
