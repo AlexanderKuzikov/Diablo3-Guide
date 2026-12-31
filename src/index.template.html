@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<title>Путь Нефалима — дневник прокачки Diablo III</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Герои"></aside>
+  <main class="main">
+    <div class="topbar">
+      <div class="topbar-caption"><span class="live-dot" aria-hidden="true"></span> Diablo III · дневник прокачки · 31–70</div>
+      <div class="topbar-actions">
+        <button class="btn ghost" data-action="help" type="button">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 5.5v15"/><path d="M8 7.5h8M8 11h6"/></svg>
+          Шпаргалка
+        </button>
+        <button class="btn ghost" data-action="export" type="button">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+          Экспорт
+        </button>
+        <button class="btn ghost" data-action="import" type="button">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M5 21h14"/></svg>
+          Импорт
+        </button>
+        <button class="btn ghost danger" data-action="reset" type="button">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6"/><path d="M5.5 15a7.5 7.5 0 1 0 1.4-7.6L4 10"/></svg>
+          Сброс
+        </button>
+      </div>
+    </div>
+
+    <section id="campaignCard" aria-label="Кампания по актам"></section>
+    <section id="heroCard" aria-label="Активный герой"></section>
+
+    <div class="content-grid">
+      <div class="col-main">
+        <section class="card" id="buildCard" aria-label="Билд"></section>
+        <section class="card" id="passivesCard" aria-label="Пассивные умения"></section>
+        <section class="card" id="milestonesCard" aria-label="Следующие вехи"></section>
+        <section class="card" id="notesCard" aria-label="Личные заметки"></section>
+      </div>
+      <div class="col-side">
+        <section class="card" id="followerCard" aria-label="Соратник"></section>
+        <section class="card" id="gearCard" aria-label="Экипировка"></section>
+        <section class="card" id="tipsCard" aria-label="Подсказки"></section>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>Названия навыков и уровни — по русскому игровому справочнику Diablo III.</span>
+      <span>Состояние и заметки хранятся локально в браузере; «Экспорт» сохраняет копию в JSON.</span>
+    </footer>
+  </main>
+</div>
+
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+
+<div class="modal" id="helpModal" hidden>
+  <div class="modal-backdrop" data-action="close-help"></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow">памятка</div>
+        <h2 id="helpTitle">Шпаргалка</h2>
+      </div>
+      <button class="icon-btn" data-action="close-help" type="button" aria-label="Закрыть">
+        <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="helpBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>/*__DATA__*/</script>
+<script>/*__APP__*/</script>
+</body>
+</html>
