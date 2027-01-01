@@ -45,7 +45,7 @@
     DATA.characters.forEach(function (c) {
       heroes[c.id] = { level: c.level, act: c.act, notes: "" };
     });
-    return { version: 3, activeId: "satander", heroes: heroes };
+    return { version: 4, activeId: "satander", heroes: heroes };
   }
 
   function loadState() {
@@ -67,12 +67,20 @@
       });
     }
     if (typeof raw.activeId === "string" && out.heroes[raw.activeId]) out.activeId = raw.activeId;
-    if ((Number(raw.version) || 1) < 3) {
-      if ((Number(raw.version) || 1) < 2 && Number(raw.heroes && raw.heroes.satander && raw.heroes.satander.level) === 35) {
+    const rawVersion = Number(raw.version) || 1;
+    if (rawVersion < 3) {
+      if (rawVersion < 2 && Number(raw.heroes && raw.heroes.satander && raw.heroes.satander.level) === 35) {
         out.heroes.satander.level = 38;
       }
       if (out.heroes.satander.level === 38) out.heroes.satander.level = 43;
       out.version = 3;
+    }
+    if (rawVersion < 4) {
+      if (out.heroes.satander.level < 52) out.heroes.satander.level = 52;
+      if (out.heroes.satander.act < 3) out.heroes.satander.act = 3;
+      out.version = 4;
+    }
+    if (rawVersion < 4) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(out));
       } catch (e) {
