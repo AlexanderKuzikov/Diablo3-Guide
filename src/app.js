@@ -45,7 +45,7 @@
     DATA.characters.forEach(function (c) {
       heroes[c.id] = { level: c.level, act: c.act, notes: "" };
     });
-    return { version: 8, activeId: "satander", heroes: heroes };
+    return { version: 9, activeId: "satander", heroes: heroes };
   }
 
   function loadState() {
@@ -96,7 +96,11 @@
       if (out.heroes.satan.level < 41) out.heroes.satan.level = 41;
       out.version = 8;
     }
-    if (rawVersion < 8) {
+    if (rawVersion < 9) {
+      if (out.heroes.satan.level < 42) out.heroes.satan.level = 42;
+      out.version = 9;
+    }
+    if (rawVersion < 9) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(out));
       } catch (e) {
