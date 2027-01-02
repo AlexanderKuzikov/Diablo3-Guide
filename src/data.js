@@ -14,7 +14,7 @@ window.GUIDE_DATA = {
     { id: "mudra", name: "Mudra", classLabel: "Монах", classId: "monk", level: 47, act: 3 },
     { id: "bella", name: "Bella", classLabel: "Колдунья", classId: "witch-doctor", level: 43, act: 3 },
     { id: "svetlyachok", name: "Светлячок", classLabel: "Некромант", classId: "necromancer", level: 36, act: 2 },
-    { id: "satan", name: "Сатан", classLabel: "Варвар", classId: "barbarian", level: 48, act: 3 },
+    { id: "satan", name: "Сатан", classLabel: "Варвар", classId: "barbarian", level: 49, act: 3 },
     { id: "aruna", name: "Aruna", classLabel: "Чародейка", classId: "wizard", level: 31, act: 2 }
   ],
 
