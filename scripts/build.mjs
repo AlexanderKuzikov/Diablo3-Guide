@@ -7,19 +7,23 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const src = path.join(root, "src");
 const outDir = path.join(root, "showcase");
 
-const [template, css, data, app] = await Promise.all([
+const [template, css, data, app, logo] = await Promise.all([
   readFile(path.join(src, "index.template.html"), "utf8"),
   readFile(path.join(src, "styles.css"), "utf8"),
   readFile(path.join(src, "data.js"), "utf8"),
-  readFile(path.join(src, "app.js"), "utf8")
+  readFile(path.join(src, "app.js"), "utf8"),
+  readFile(path.join(root, "assets/logo.svg"), "utf8")
 ]);
 
+const favicon = `data:image/svg+xml;base64,${Buffer.from(logo, "utf8").toString("base64")}`;
+
 const html = template
+  .replace("/*__FAVICON__*/", () => favicon)
   .replace("/*__CSS__*/", () => `\n${css}\n`)
   .replace("/*__DATA__*/", () => `\n${data}\n`)
   .replace("/*__APP__*/", () => `\n${app}\n`);
 
-if (html.includes("/*__CSS__*/") || html.includes("/*__DATA__*/") || html.includes("/*__APP__*/")) {
+if (html.includes("/*__FAVICON__*/") || html.includes("/*__CSS__*/") || html.includes("/*__DATA__*/") || html.includes("/*__APP__*/")) {
   throw new Error("Placeholder replacement failed");
 }
 

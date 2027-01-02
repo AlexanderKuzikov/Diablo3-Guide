@@ -2,6 +2,8 @@
 
 Личный дневник прокачки Diablo III: билды, руны, пассивки и соратник для семи персонажей, обновляемые от уровня.
 
+![Иконка проекта: пламя в золотом кольце](assets/logo.svg)
+
 **Онлайн:** https://diablo3.135.106.192.125.nip.io/
 
 ## Что умеет
@@ -20,7 +22,8 @@
 - `src/styles.css` — оформление и адаптив;
 - `src/index.template.html` — каркас страницы;
 - `scripts/build.mjs` — сборка одного самодостаточного `showcase/index.html` (CSS/JS/данные инлайном);
-- `scripts/deploy.ps1` — сборка и выкладка на Sat.
+- `scripts/deploy.ps1` — сборка и выкладка на Sat;
+- `assets/logo.svg` — иконка проекта (вектор), `assets/icon-256.png` / `.jpg` — растровая версия для OpenCode и превью; favicon встраивается в `showcase/index.html` при сборке.
 
 ## Как обновить
 
